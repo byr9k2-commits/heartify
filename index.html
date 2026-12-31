@@ -3,178 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Heartify — создай сердце из слов</title>
+<title>Heartify — открытка с признанием</title>
 <style>
-:root{--pink:#e85b83;--ink:#46333b;--muted:#927d85;--paper:#fff;--bg:#fff5f8}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8fa,#fcecf2);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-header{padding:26px 20px 12px;text-align:center}header .logo{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#c45c7d;font-weight:800}h1{font-family:Georgia,serif;font-size:clamp(34px,8vw,52px);font-weight:500;margin:10px 0 7px}header p{margin:0;color:var(--muted);font-size:14px}
-main{width:min(100% - 28px,980px);margin:18px auto 50px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:rgba(255,255,255,.92);border:1px solid #f4dce5;border-radius:24px;padding:20px;box-shadow:0 12px 35px #a84c6810}
-.preview{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:430px;background:radial-gradient(circle,#fff 0,#fff8fa 72%);overflow:hidden}
-.preview-top{width:100%;display:flex;justify-content:space-between;align-items:center;color:#aa8794;font-size:12px;letter-spacing:1.5px;text-transform:uppercase}
-#heartCanvas{width:min(100%,390px);height:auto;max-height:390px;filter:drop-shadow(0 8px 18px #e85b8320);transition:transform .35s}
-.preview.pulse #heartCanvas{animation:pulse 1.5s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
-.controls h2{font-family:Georgia,serif;font-weight:500;font-size:25px;margin:0 0 17px}
-label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}
-textarea,input[type=text]{width:100%;border:1px solid #efd6df;border-radius:13px;padding:12px 13px;font:inherit;color:var(--ink);background:#fff;outline:none}
-textarea{min-height:82px;resize:vertical}textarea:focus,input:focus{border-color:#e985a2;box-shadow:0 0 0 3px #fce6ed}
-.row{display:flex;gap:12px;align-items:center}.row>div{flex:1;min-width:0}
-input[type=range]{width:100%;accent-color:var(--pink)}input[type=color]{width:100%;height:42px;border:1px solid #efd6df;border-radius:10px;background:white;padding:4px}
-small{color:var(--muted);font-size:11px}.presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
-.preset{border:1px solid #f0d4de;background:#fff8fa;color:#a94e6d;border-radius:999px;padding:7px 10px;font-size:11px;cursor:pointer}
-.actions{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}
-button{border:0;border-radius:13px;padding:12px 16px;font-weight:750;font-size:13px;cursor:pointer}
-.primary{background:#e85b83;color:white;box-shadow:0 7px 15px #e85b8330}.secondary{background:#fff0f4;color:#a94e6d;border:1px solid #f2d5df}
-.footer{text-align:center;color:#b2929d;font-size:11px;padding:0 15px 25px}
-@media(max-width:720px){main{grid-template-columns:1fr}.preview{min-height:330px;order:0}.controls{order:1}.card{padding:17px}header{padding-top:22px}}
-body.view{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center}
-body.view>header,body.view>.footer,body.view .controls,body.view .preview>:not(canvas){display:none}
-body.view main{display:block;width:100%;margin:0;padding:16px}
-body.view .preview{min-height:0;background:none;border:0;box-shadow:none;padding:0}
-body.view #heartCanvas{width:min(100%,640px,92vh);max-height:none;border-radius:24px}
-.love{width:100%;padding:8px 12px;text-align:center;font-weight:700}
-.love p{margin:0 0 12px;font-size:22px;line-height:1.5}
-.love p:first-child{font-size:clamp(38px,11vw,58px)}
-.love p{overflow-wrap:anywhere}
-.love p:last-child:not(:first-child){margin:0;font-size:13px;font-weight:400}
-body.view .preview>.love{display:block;max-width:640px}
-.preview #heartCanvas{width:150px;max-width:45%;aspect-ratio:900/520;height:auto;object-fit:cover;object-position:50% 70%;filter:none}
-body.view .preview{min-width:0;border-radius:28px;padding:28px 14px;max-width:640px;margin:0 auto}
-body.view .preview #heartCanvas{width:170px;border-radius:0}
-.deck{display:flex;flex-direction:column;gap:18px;min-width:0}.controls{align-self:start}
-.extra{text-align:center}.extra h3{font-family:Georgia,serif;font-weight:500;font-size:22px;margin:0 0 14px}
-.cats{display:flex;gap:8px;justify-content:center}.cats svg{width:33%;max-width:130px;height:auto;filter:drop-shadow(0 4px 6px #a84c6830)}
-.cats svg:nth-child(1){transform:rotate(-6deg)}.cats svg:nth-child(3){transform:rotate(6deg)}
-body.view .deck{max-width:640px;margin:0 auto}
+:root{color-scheme:light;--ink:#46333b;--text:#d94f7a;--card:#fff8fa}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#fff8fa,#fcecf2);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main{width:min(100% - 24px,460px);margin:0 auto;padding:12px 0 30px}
+.stage{position:relative;height:min(82vh,760px);height:min(82dvh,760px);min-height:520px;border-radius:28px;overflow:hidden;background:var(--card);border:1px solid #f4dce5;box-shadow:0 12px 35px #a84c6818}
+.slide{position:absolute;inset:0;visibility:hidden}.slide.on{visibility:visible}
+#slide1{display:flex;overflow:auto;padding:24px 18px 80px;color:var(--text);text-align:center;font-weight:700}
+.center{margin:auto;width:100%}
+.deco{width:84px;fill:var(--text);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.09)}}
+#love p{margin:14px 0 0;font-size:22px;line-height:1.45;overflow-wrap:anywhere}
+#love p:first-child{font-size:clamp(34px,11vw,54px)}
+#love p:last-child:not(:first-child){font-size:13px;font-weight:400}
+.cat{position:absolute;width:20%;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 3px 5px #a84c6830)}
+.holder{position:absolute;left:50%;top:50%;width:58%;transform:translate(-50%,-50%);container-type:inline-size}
+.holder svg{display:block;width:100%}
+#catNote{position:absolute;left:24%;width:52%;top:54%;height:22%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;font-size:7cqw;line-height:1.2;overflow:hidden;overflow-wrap:anywhere}
+.nav{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;white-space:nowrap}
+button{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#e85b83;color:#fff;box-shadow:0 7px 15px #e85b8340}
+.toss{position:absolute;inset:0;z-index:3;background:#fcecf2;animation:fade 1.9s both}
+.toss svg.tosser{position:absolute;left:50%;bottom:8%;width:44%;transform:translateX(-50%);animation:hop .5s ease-in-out infinite alternate}
+.fly{position:absolute;left:50%;bottom:28%;width:34px;fill:#e85b83;opacity:0;animation:fly 1.2s ease-out forwards}
+@keyframes fade{0%,100%{opacity:0}18%,80%{opacity:1}}
+@keyframes hop{to{transform:translateX(-50%) translateY(-14px)}}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),var(--y)) scale(1.3) rotate(var(--r))}}
+.controls{margin-top:18px;background:#fff;border:1px solid #f4dce5;border-radius:24px;padding:18px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 7px}
+textarea,input[type=text]{width:100%;border:1px solid #efd6df;border-radius:13px;padding:12px;font:inherit;color:var(--ink);background:#fff}
+.row{display:flex;gap:12px}.row>div{flex:1}input[type=color]{width:100%;height:42px;border:1px solid #efd6df;border-radius:10px;background:#fff;padding:4px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+#status{font-size:12px;color:#a94e6d;margin:12px 0 0}
+body.view main{padding:12px 0}
+body.view .stage{height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:none}
+body.view .controls{display:none}
+@media(prefers-reduced-motion:reduce){.deco{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="logo">♡ HEARTIFY ♡</div><h1>Сердце из слов</h1><p>Преврати свои чувства в маленькое произведение искусства.</p></header>
 <main>
-<div class="deck">
-<section class="card preview" id="preview">
-<div class="preview-top"><span>ТВОЁ ПОСЛАНИЕ</span><span>♡</span></div>
-<canvas id="heartCanvas" width="900" height="820" aria-label="Сердце, составленное из текста"></canvas>
-<div style="font-family:Georgia,serif;color:#c58b9e;font-style:italic;font-size:13px;margin-top:3px">сделано с любовью</div>
-<div class="love" id="love"></div>
-</section>
-<section class="card extra">
-<h3>Котики для тебя</h3>
-<div class="cats"><svg viewBox="0 0 120 116" role="img" aria-label="Белый котик с сердечком"><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#fffdf9" stroke="#4a3038" stroke-width="3" stroke-linejoin="round"/><path d="M26 25l2 18 12-10zM94 25l-2 18-12-10z" fill="#f6a9be"/><circle cx="43" cy="62" r="4.5" fill="#4a3038"/><circle cx="77" cy="62" r="4.5" fill="#4a3038"/><circle cx="32" cy="75" r="7" fill="#f48fac" opacity=".55"/><circle cx="88" cy="75" r="7" fill="#f48fac" opacity=".55"/><path d="M57 70h6l-3 4zM50 77q5 7 10 0q5 7 10 0" fill="#4a3038" fill-opacity="0" stroke="#4a3038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 113C40 101 46 88 54 89q4 0 6 4q2-4 6-4c8-1 14 12-6 24z" fill="#e85b83" stroke="#fff" stroke-width="3"/></svg><svg viewBox="0 0 120 116" role="img" aria-label="Радостный рыжий котик"><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#f8c58a" stroke="#4a3038" stroke-width="3" stroke-linejoin="round"/><path d="M26 25l2 18 12-10zM94 25l-2 18-12-10z" fill="#f6a9be"/><path d="M36 63q7-9 14 0M70 63q7-9 14 0" fill="none" stroke="#4a3038" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="75" r="7" fill="#f48fac" opacity=".55"/><circle cx="88" cy="75" r="7" fill="#f48fac" opacity=".55"/><path d="M57 70h6l-3 4zM50 77q5 7 10 0q5 7 10 0" fill="#4a3038" fill-opacity="0" stroke="#4a3038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 120 116" role="img" aria-label="Спящий серый котик"><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#d9d3da" stroke="#4a3038" stroke-width="3" stroke-linejoin="round"/><path d="M26 25l2 18 12-10zM94 25l-2 18-12-10z" fill="#f6a9be"/><path d="M36 60q7 7 14 0M70 60q7 7 14 0" fill="none" stroke="#4a3038" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="75" r="7" fill="#f48fac" opacity=".55"/><circle cx="88" cy="75" r="7" fill="#f48fac" opacity=".55"/><path d="M57 70h6l-3 4zM50 77q5 7 10 0q5 7 10 0" fill="#4a3038" fill-opacity="0" stroke="#4a3038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="92" y="14" font-size="16" font-weight="700" fill="#a85379">z z</text></svg></div>
-</section>
+<div class="stage" id="stage">
+<section class="slide on" id="slide1">
+<div class="center">
+<svg class="deco" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88C-22 42 10-8 50 22C90-8 122 42 50 88Z"/></svg>
+<div id="love"></div>
 </div>
-<section class="card controls">
-<h2>Создай своё сердце</h2>
-<label for="mainText">Главный текст <small>каждая строка отдельно, первая самая крупная</small></label>
-<textarea id="mainText" maxlength="300" rows="6" style="min-height:150px">Je t’aime ♡
+</section>
+<section class="slide" id="slide2" aria-label="Котики"></section>
+<button class="nav" id="next">Дальше ♡</button>
+</div>
+<section class="controls">
+<label for="mainText">Текст первой карточки (каждая строка отдельно)</label>
+<textarea id="mainText" maxlength="300" rows="6">Je t’aime ♡
 愛してる
 사랑해
 أحبك
 Ti amo
 В любом языке — одно чувство. ♡</textarea>
-<label for="message">Узор внутри сердца</label>
-<textarea id="message">I love you • Я тебя люблю • Je t’aime • Te amo • Ti amo • Люблю тебя •</textarea>
-<div class="presets">
-<button class="preset" data-text="Я тебя люблю • I love you • Je t’aime • Te amo •">Любовь</button>
-<button class="preset" data-text="Ты моё счастье • Ты мой мир • Ты моя вселенная •">Нежность</button>
-<button class="preset" data-text="С днём рождения • Ты особенный человек • Обнимаю •">Поздравление</button>
-</div>
-<div class="row">
-<div><label for="fontSize">Размер текста <small id="fontVal">20 px</small></label><input id="fontSize" type="range" min="12" max="30" value="20"></div>
-<div><label for="density">Плотность <small id="densityVal">средняя</small></label><input id="density" type="range" min="1" max="4" value="2"></div>
-</div>
+<label for="catText">Текст на сердце у котика</label>
+<input type="text" id="catText" maxlength="30" value="Люблю тебя">
 <div class="row">
 <div><label for="textColor">Цвет текста</label><input id="textColor" type="color" value="#d94f7a"></div>
 <div><label for="bgColor">Цвет фона</label><input id="bgColor" type="color" value="#fff8fa"></div>
 </div>
-<div class="row">
-<div><label for="heartSize">Размер сердца</label><input id="heartSize" type="range" min="70" max="100" value="92"></div>
-<div><label for="opacity">Насыщенность</label><input id="opacity" type="range" min="35" max="100" value="90"></div>
-</div>
 <div class="actions">
-<button class="primary" id="download">Скачать PNG ↓</button>
-<button class="primary" id="share">Создать ссылку ↗</button>
-<button class="secondary" id="pulse">♡ Пульсация</button>
-<button class="secondary" id="reset">Сбросить</button>
+<button id="share">Создать ссылку ↗</button>
+<button id="reset">Сбросить</button>
 </div>
-<p id="shareStatus" role="status" style="font-size:12px;color:#a94e6d;margin:12px 0 0;min-height:18px"></p>
+<p id="status" role="status"></p>
 </section>
 </main>
-<div class="footer">HEARTIFY · ТВОИ СЛОВА, ТВОЯ ИСТОРИЯ</div>
 <script>
 const $=id=>document.getElementById(id);
-const canvas=$('heartCanvas'),ctx=canvas.getContext('2d');
-const defaults={mainText:$('mainText').value,message:'I love you • Я тебя люблю • Je t’aime • Te amo • Ti amo • Люблю тебя •',fontSize:20,density:2,textColor:'#d94f7a',bgColor:'#fff8fa',heartSize:92,opacity:90};
-function heartPath(c){c.beginPath();const s=Number($('heartSize').value)/100;const w=canvas.width*s,h=canvas.height*s,x=(canvas.width-w)/2,y=(canvas.height-h)/2+8;c.moveTo(canvas.width/2,y+h*.88);c.bezierCurveTo(x-w*.08,y+h*.69,x,y+h*.36,x+w*.22,y+h*.28);c.bezierCurveTo(x+w*.39,y+h*.20,x+w*.48,y+h*.34,canvas.width/2,y+h*.43);c.bezierCurveTo(x+w*.52,y+h*.34,x+w*.61,y+h*.20,x+w*.78,y+h*.28);c.bezierCurveTo(x+w,y+h*.36,x+w*1.08,y+h*.69,canvas.width/2,y+h*.88);c.closePath();}
+const KEYS=['mainText','catText','textColor','bgColor'];
+const defaults=Object.fromEntries(KEYS.map(k=>[k,$(k).value]));
+const HEART='M50 88C-22 42 10-8 50 22C90-8 122 42 50 88Z';
 
-function currentSettings(){
- return {mainText:$('mainText').value,message:$('message').value,fontSize:Number($('fontSize').value),density:Number($('density').value),textColor:$('textColor').value,bgColor:$('bgColor').value,heartSize:Number($('heartSize').value),opacity:Number($('opacity').value)};
+const LINE='#4a3038';
+const COATS=[
+ {fur:'#fffdf9',eyes:'open'},
+ {fur:'#f8c58a',eyes:'happy'},
+ {fur:'#d9d3da',eyes:'sleep'},
+ {fur:'#6b5a66',eyes:'open',ink:'#fff'},
+ {fur:'#f3e0c4',eyes:'happy',spot:'#b9805a'},
+ {fur:'#fffdf9',eyes:'sleep',spot:'#f4a960'}
+];
+function face({fur,eyes,ink=LINE,spot}){
+ const head='M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z';
+ const look={open:`<circle cx="43" cy="62" r="4.5" fill="${ink}"/><circle cx="77" cy="62" r="4.5" fill="${ink}"/>`,
+  happy:`<path d="M36 63q7-9 14 0M70 63q7-9 14 0" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>`,
+  sleep:`<path d="M36 60q7 7 14 0M70 60q7 7 14 0" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>`}[eyes];
+ return `<path d="${head}" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="${head}" fill="${fur}" stroke="${LINE}" stroke-width="3" stroke-linejoin="round"/>${spot?`<path d="M62 30Q82 24 96 20L95 50Q76 56 62 30Z" fill="${spot}"/>`:''}<path d="M26 25l2 18 12-10zM94 25l-2 18-12-10z" fill="#f6a9be"/>${look}<circle cx="32" cy="75" r="7" fill="#f48fac" opacity=".55"/><circle cx="88" cy="75" r="7" fill="#f48fac" opacity=".55"/><path d="M57 70h6l-3 4z" fill="${ink}"/><path d="M50 77q5 7 10 0q5 7 10 0" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`;
 }
-function encodeSettings(data){
- const bytes=new TextEncoder().encode(JSON.stringify(data));
- let binary=''; bytes.forEach(b=>binary+=String.fromCharCode(b));
+const catSvg=(c,cls)=>`<svg class="${cls}" viewBox="0 0 120 116" aria-hidden="true">${face(c)}</svg>`;
+
+// 14 котиков по краям и 1 в центре; каждый вид не больше трёх раз
+function scatter(){
+ const spots=[[13,7],[38,10],[63,7],[87,11],[17,21],[50,22],[83,22],[14,73],[50,77],[86,73],[18,87],[37,84],[63,83],[85,86]];
+ const bag=COATS.flatMap(c=>[c,c,c]).slice(1).sort(()=>Math.random()-.5);
+ const rnd=n=>(Math.random()*2-1)*n;
+ const around=spots.map(([x,y],i)=>catSvg(bag[i],'cat').replace('<svg ',`<svg style="left:${x+rnd(3)}%;top:${y+rnd(1.5)}%;--r:${rnd(22)}deg" `)).join('');
+ const paw=x=>`<ellipse cx="${x}" cy="152" rx="15" ry="19" fill="#fffdf9" stroke="${LINE}" stroke-width="3"/>`;
+ $('slide2').innerHTML=around+`<div class="holder"><svg viewBox="0 0 200 230" role="img" aria-label="Котик держит сердце"><path d="M48 215Q40 110 100 105Q160 110 152 215Z" fill="#fffdf9" stroke="${LINE}" stroke-width="3"/><g transform="translate(40 4)">${face(COATS[0])}</g><path transform="translate(20 92) scale(1.6 1.5)" d="${HEART}" fill="#e0243f" stroke="#fff" stroke-width="3"/>${paw(34)}${paw(166)}</svg><div id="catNote"></div></div>`;
+}
+
+function render(){
+ const text=$('mainText').value.trim()||defaults.mainText;
+ $('love').replaceChildren(...text.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=document.createElement('p');p.dir='auto';p.textContent=l;return p;}));
+ $('catNote').textContent=$('catText').value;
+ document.documentElement.style.setProperty('--text',$('textColor').value);
+ document.documentElement.style.setProperty('--card',$('bgColor').value);
+}
+
+let current=1,busy=false;
+function show(n){
+ current=n;
+ $('slide1').classList.toggle('on',n===1);$('slide2').classList.toggle('on',n===2);
+ $('next').textContent=n===1?'Дальше ♡':'♡ Назад';
+}
+$('next').addEventListener('click',()=>{
+ if(busy) return;
+ const n=current===1?2:1;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){show(n);return;}
+ busy=true;
+ const layer=document.createElement('div');layer.className='toss';
+ layer.innerHTML=catSvg(COATS[1],'tosser')+Array.from({length:14},(_,i)=>`<svg class="fly" viewBox="0 0 100 90" style="--x:${Math.round((Math.random()*2-1)*170)}px;--y:-${Math.round(150+Math.random()*260)}px;--r:${Math.round((Math.random()*2-1)*40)}deg;animation-delay:${(.15+i*.07).toFixed(2)}s"><path d="${HEART}"/></svg>`).join('');
+ $('stage').append(layer);
+ setTimeout(()=>show(n),700);
+ setTimeout(()=>{layer.remove();busy=false;},1900);
+});
+
+function encodeSettings(){
+ const data=Object.fromEntries(KEYS.map(k=>[k,$(k).value]));
+ let binary='';new TextEncoder().encode(JSON.stringify(data)).forEach(b=>binary+=String.fromCharCode(b));
  return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-}
-function decodeSettings(encoded){
- const base=encoded.replace(/-/g,'+').replace(/_/g,'/');
- const padded=base+'='.repeat((4-base.length%4)%4);
- const binary=atob(padded);
- const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
- return JSON.parse(new TextDecoder().decode(bytes));
 }
 function loadSharedHeart(){
  const encoded=new URLSearchParams(location.hash.slice(1)).get('heart');
  if(!encoded) return;
  try{
-  const data=decodeSettings(encoded);
-  ['mainText','message','fontSize','density','textColor','bgColor','heartSize','opacity'].forEach(k=>{if(data[k]!==undefined) $(k).value=data[k]});
-  render(); document.body.classList.add('view');
- }catch(e){$('shareStatus').textContent='Не удалось прочитать настройки этой ссылки.';}
+  const base=encoded.replace(/-/g,'+').replace(/_/g,'/');
+  const binary=atob(base+'='.repeat((4-base.length%4)%4));
+  const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));
+  KEYS.forEach(k=>{if(data[k]!==undefined) $(k).value=data[k]});
+  render();document.body.classList.add('view');
+ }catch(e){$('status').textContent='Не удалось прочитать настройки этой ссылки.';}
 }
-
-function renderMain(){
- const text=$('mainText').value.trim()||defaults.mainText;
- $('love').replaceChildren(...text.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=document.createElement('p');p.dir='auto';p.textContent=l;return p;}));
-}
-function render(){
- renderMain();
- const W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);
- ctx.fillStyle=$('bgColor').value;ctx.fillRect(0,0,W,H);
- heartPath(ctx);ctx.save();ctx.clip();
- const msg=$('message').value.trim()||'I love you • ';const size=Number($('fontSize').value);const density=Number($('density').value);
- const lineGap=size*(1.55-density*.08);ctx.font=`600 ${size}px Arial, sans-serif`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillStyle=$('textColor').value;ctx.globalAlpha=Number($('opacity').value)/100;
- const pattern=(msg+' ').repeat(14);
- for(let y=75;y<H-35;y+=lineGap){let x=22;while(x<W-20){ctx.fillText(pattern,x,y);x+=ctx.measureText(pattern).width;}}
- ctx.restore();
- heartPath(ctx);ctx.strokeStyle=$('textColor').value;ctx.globalAlpha=.12;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
- $('preview').style.background=$('bgColor').value;$('preview').style.color=$('textColor').value;
- $('fontVal').textContent=size+' px';$('densityVal').textContent=['редкая','средняя','плотная','очень плотная'][density-1];
-}
-['mainText','message','fontSize','density','textColor','bgColor','heartSize','opacity'].forEach(id=>$(id).addEventListener('input',render));
-document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{$('message').value=b.dataset.text;render()}));
-$('download').addEventListener('click',()=>{render();const a=document.createElement('a');a.download='heartify-heart.png';a.href=canvas.toDataURL('image/png');a.click()});
-
 $('share').addEventListener('click',async()=>{
- const url=location.href.split('#')[0]+'#heart='+encodeSettings(currentSettings());
+ const url=location.href.split('#')[0]+'#heart='+encodeSettings();
  try{
-  if(navigator.share){
-   await navigator.share({title:'Моё сердце — Heartify',text:'Я создал(а) для тебя сердце из слов ♡',url});
-   $('shareStatus').textContent='Ссылка готова к отправке ♡';
-  }else if(navigator.clipboard && window.isSecureContext){
-   await navigator.clipboard.writeText(url);
-   $('shareStatus').textContent='Ссылка скопирована! Отправь её близкому человеку ♡';
-  }else{
-   prompt('Скопируй персональную ссылку:',url);
-   $('shareStatus').textContent='Скопируй ссылку и отправь её ♡';
-  }
- }catch(err){if(err.name!=='AbortError') $('shareStatus').textContent='Не получилось поделиться. Попробуй ещё раз.';}
+  if(navigator.share){await navigator.share({title:'Для тебя ♡',url});$('status').textContent='Ссылка готова к отправке ♡';}
+  else if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);$('status').textContent='Ссылка скопирована ♡';}
+  else{prompt('Скопируй персональную ссылку:',url);}
+ }catch(err){if(err.name!=='AbortError') $('status').textContent='Не получилось поделиться. Попробуй ещё раз.';}
 });
-
-$('pulse').addEventListener('click',()=>{$('preview').classList.toggle('pulse');$('pulse').textContent=$('preview').classList.contains('pulse')?'Ⅱ Остановить':'♡ Пульсация'});
-$('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('preview').classList.remove('pulse');$('pulse').textContent='♡ Пульсация';render()});
-render();
-loadSharedHeart();
+KEYS.forEach(k=>$(k).addEventListener('input',render));
+$('reset').addEventListener('click',()=>{KEYS.forEach(k=>$(k).value=defaults[k]);render();});
+scatter();render();loadSharedHeart();
 addEventListener('hashchange',()=>location.reload());
 </script>
-</body></html>
+</body>
+</html>
