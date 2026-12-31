@@ -33,6 +33,11 @@ body.view>header,body.view>.footer,body.view .controls,body.view .preview>:not(c
 body.view main{display:block;width:100%;margin:0;padding:16px}
 body.view .preview{min-height:0;background:none;border:0;box-shadow:none;padding:0}
 body.view #heartCanvas{width:min(100%,640px,92vh);max-height:none;border-radius:24px}
+.love{width:100%;margin-top:18px;padding:22px 12px;border-radius:24px;background:#fcf0f4;color:#a85379;text-align:center;font-weight:700}
+.love p{margin:0 0 12px;font-size:22px;line-height:1.5}
+.love p:first-child{font-size:30px}
+.love p:last-child{margin:0;font-size:13px;font-weight:400}
+body.view .preview>.love{display:block;max-width:640px}
 </style>
 </head>
 <body>
@@ -42,6 +47,14 @@ body.view #heartCanvas{width:min(100%,640px,92vh);max-height:none;border-radius:
 <div class="preview-top"><span>ТВОЁ ПОСЛАНИЕ</span><span>♡</span></div>
 <canvas id="heartCanvas" width="900" height="820" aria-label="Сердце, составленное из текста"></canvas>
 <div style="font-family:Georgia,serif;color:#c58b9e;font-style:italic;font-size:13px;margin-top:3px">сделано с любовью</div>
+<div class="love">
+<p lang="fr">Je t’aime ♡</p>
+<p lang="ja">愛してる</p>
+<p lang="ko">사랑해</p>
+<p lang="ar" dir="rtl">أحبك</p>
+<p lang="it">Ti amo</p>
+<p>В любом языке — одно чувство. ♡</p>
+</div>
 </section>
 <section class="card controls">
 <h2>Создай своё сердце</h2>
