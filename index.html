@@ -36,7 +36,8 @@ body.view #heartCanvas{width:min(100%,640px,92vh);max-height:none;border-radius:
 .love{width:100%;padding:8px 12px;text-align:center;font-weight:700}
 .love p{margin:0 0 12px;font-size:22px;line-height:1.5}
 .love p:first-child{font-size:clamp(38px,11vw,58px)}
-.love p:last-child{margin:0;font-size:13px;font-weight:400}
+.love p{overflow-wrap:anywhere}
+.love p:last-child:not(:first-child){margin:0;font-size:13px;font-weight:400}
 body.view .preview>.love{display:block;max-width:640px}
 .preview #heartCanvas{width:150px;max-width:45%;aspect-ratio:900/520;height:auto;object-fit:cover;object-position:50% 70%;filter:none}
 body.view .preview{min-width:0;border-radius:28px;padding:28px 14px;max-width:640px;margin:0 auto}
@@ -50,18 +51,18 @@ body.view .preview #heartCanvas{width:170px;border-radius:0}
 <div class="preview-top"><span>ТВОЁ ПОСЛАНИЕ</span><span>♡</span></div>
 <canvas id="heartCanvas" width="900" height="820" aria-label="Сердце, составленное из текста"></canvas>
 <div style="font-family:Georgia,serif;color:#c58b9e;font-style:italic;font-size:13px;margin-top:3px">сделано с любовью</div>
-<div class="love">
-<p lang="fr">Je t’aime ♡</p>
-<p lang="ja">愛してる</p>
-<p lang="ko">사랑해</p>
-<p lang="ar" dir="rtl">أحبك</p>
-<p lang="it">Ti amo</p>
-<p>В любом языке — одно чувство. ♡</p>
-</div>
+<div class="love" id="love"></div>
 </section>
 <section class="card controls">
 <h2>Создай своё сердце</h2>
-<label for="message">Твой текст</label>
+<label for="mainText">Главный текст <small>каждая строка отдельно, первая самая крупная</small></label>
+<textarea id="mainText" maxlength="300" rows="6" style="min-height:150px">Je t’aime ♡
+愛してる
+사랑해
+أحبك
+Ti amo
+В любом языке — одно чувство. ♡</textarea>
+<label for="message">Узор внутри сердца</label>
 <textarea id="message">I love you • Я тебя люблю • Je t’aime • Te amo • Ti amo • Люблю тебя •</textarea>
 <div class="presets">
 <button class="preset" data-text="Я тебя люблю • I love you • Je t’aime • Te amo •">Любовь</button>
@@ -93,11 +94,11 @@ body.view .preview #heartCanvas{width:170px;border-radius:0}
 <script>
 const $=id=>document.getElementById(id);
 const canvas=$('heartCanvas'),ctx=canvas.getContext('2d');
-const defaults={message:'I love you • Я тебя люблю • Je t’aime • Te amo • Ti amo • Люблю тебя •',fontSize:20,density:2,textColor:'#d94f7a',bgColor:'#fff8fa',heartSize:92,opacity:90};
+const defaults={mainText:$('mainText').value,message:'I love you • Я тебя люблю • Je t’aime • Te amo • Ti amo • Люблю тебя •',fontSize:20,density:2,textColor:'#d94f7a',bgColor:'#fff8fa',heartSize:92,opacity:90};
 function heartPath(c){c.beginPath();const s=Number($('heartSize').value)/100;const w=canvas.width*s,h=canvas.height*s,x=(canvas.width-w)/2,y=(canvas.height-h)/2+8;c.moveTo(canvas.width/2,y+h*.88);c.bezierCurveTo(x-w*.08,y+h*.69,x,y+h*.36,x+w*.22,y+h*.28);c.bezierCurveTo(x+w*.39,y+h*.20,x+w*.48,y+h*.34,canvas.width/2,y+h*.43);c.bezierCurveTo(x+w*.52,y+h*.34,x+w*.61,y+h*.20,x+w*.78,y+h*.28);c.bezierCurveTo(x+w,y+h*.36,x+w*1.08,y+h*.69,canvas.width/2,y+h*.88);c.closePath();}
 
 function currentSettings(){
- return {message:$('message').value,fontSize:Number($('fontSize').value),density:Number($('density').value),textColor:$('textColor').value,bgColor:$('bgColor').value,heartSize:Number($('heartSize').value),opacity:Number($('opacity').value)};
+ return {mainText:$('mainText').value,message:$('message').value,fontSize:Number($('fontSize').value),density:Number($('density').value),textColor:$('textColor').value,bgColor:$('bgColor').value,heartSize:Number($('heartSize').value),opacity:Number($('opacity').value)};
 }
 function encodeSettings(data){
  const bytes=new TextEncoder().encode(JSON.stringify(data));
@@ -116,12 +117,17 @@ function loadSharedHeart(){
  if(!encoded) return;
  try{
   const data=decodeSettings(encoded);
-  ['message','fontSize','density','textColor','bgColor','heartSize','opacity'].forEach(k=>{if(data[k]!==undefined) $(k).value=data[k]});
+  ['mainText','message','fontSize','density','textColor','bgColor','heartSize','opacity'].forEach(k=>{if(data[k]!==undefined) $(k).value=data[k]});
   render(); document.body.classList.add('view');
  }catch(e){$('shareStatus').textContent='Не удалось прочитать настройки этой ссылки.';}
 }
 
+function renderMain(){
+ const text=$('mainText').value.trim()||defaults.mainText;
+ $('love').replaceChildren(...text.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=document.createElement('p');p.dir='auto';p.textContent=l;return p;}));
+}
 function render(){
+ renderMain();
  const W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);
  ctx.fillStyle=$('bgColor').value;ctx.fillRect(0,0,W,H);
  heartPath(ctx);ctx.save();ctx.clip();
@@ -134,7 +140,7 @@ function render(){
  $('preview').style.background=$('bgColor').value;$('preview').style.color=$('textColor').value;
  $('fontVal').textContent=size+' px';$('densityVal').textContent=['редкая','средняя','плотная','очень плотная'][density-1];
 }
-['message','fontSize','density','textColor','bgColor','heartSize','opacity'].forEach(id=>$(id).addEventListener('input',render));
+['mainText','message','fontSize','density','textColor','bgColor','heartSize','opacity'].forEach(id=>$(id).addEventListener('input',render));
 document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{$('message').value=b.dataset.text;render()}));
 $('download').addEventListener('click',()=>{render();const a=document.createElement('a');a.download='heartify-heart.png';a.href=canvas.toDataURL('image/png');a.click()});
 
