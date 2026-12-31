@@ -42,17 +42,36 @@ body.view .preview>.love{display:block;max-width:640px}
 .preview #heartCanvas{width:150px;max-width:45%;aspect-ratio:900/520;height:auto;object-fit:cover;object-position:50% 70%;filter:none}
 body.view .preview{min-width:0;border-radius:28px;padding:28px 14px;max-width:640px;margin:0 auto}
 body.view .preview #heartCanvas{width:170px;border-radius:0}
+.deck{display:flex;flex-direction:column;gap:18px;min-width:0}.controls{align-self:start}
+.extra{text-align:center}.extra h3{font-family:Georgia,serif;font-weight:500;font-size:22px;margin:0 0 14px}
+.cats{display:flex;gap:8px;justify-content:center}.cats svg{width:33%;max-width:130px;height:auto;filter:drop-shadow(0 4px 6px #a84c6830)}
+.cats svg:nth-child(1){transform:rotate(-6deg)}.cats svg:nth-child(3){transform:rotate(6deg)}
+#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}#photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.upload{display:inline-block;margin:14px 0 8px;padding:12px 18px;border-radius:13px;background:#e85b83;color:#fff;cursor:pointer}.extra small{display:block}
+body.view .deck{max-width:640px;margin:0 auto}body.view #photoCard{display:none}
 </style>
 </head>
 <body>
 <header><div class="logo">♡ HEARTIFY ♡</div><h1>Сердце из слов</h1><p>Преврати свои чувства в маленькое произведение искусства.</p></header>
 <main>
+<div class="deck">
 <section class="card preview" id="preview">
 <div class="preview-top"><span>ТВОЁ ПОСЛАНИЕ</span><span>♡</span></div>
 <canvas id="heartCanvas" width="900" height="820" aria-label="Сердце, составленное из текста"></canvas>
 <div style="font-family:Georgia,serif;color:#c58b9e;font-style:italic;font-size:13px;margin-top:3px">сделано с любовью</div>
 <div class="love" id="love"></div>
 </section>
+<section class="card extra">
+<h3>Котики для тебя</h3>
+<div class="cats"><svg viewBox="0 0 120 116" role="img" aria-label="Белый котик с сердечком"><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#fffdf9" stroke="#4a3038" stroke-width="3" stroke-linejoin="round"/><path d="M26 25l2 18 12-10zM94 25l-2 18-12-10z" fill="#f6a9be"/><circle cx="43" cy="62" r="4.5" fill="#4a3038"/><circle cx="77" cy="62" r="4.5" fill="#4a3038"/><circle cx="32" cy="75" r="7" fill="#f48fac" opacity=".55"/><circle cx="88" cy="75" r="7" fill="#f48fac" opacity=".55"/><path d="M57 70h6l-3 4zM50 77q5 7 10 0q5 7 10 0" fill="#4a3038" fill-opacity="0" stroke="#4a3038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 113C40 101 46 88 54 89q4 0 6 4q2-4 6-4c8-1 14 12-6 24z" fill="#e85b83" stroke="#fff" stroke-width="3"/></svg><svg viewBox="0 0 120 116" role="img" aria-label="Радостный рыжий котик"><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#f8c58a" stroke="#4a3038" stroke-width="3" stroke-linejoin="round"/><path d="M26 25l2 18 12-10zM94 25l-2 18-12-10z" fill="#f6a9be"/><path d="M36 63q7-9 14 0M70 63q7-9 14 0" fill="none" stroke="#4a3038" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="75" r="7" fill="#f48fac" opacity=".55"/><circle cx="88" cy="75" r="7" fill="#f48fac" opacity=".55"/><path d="M57 70h6l-3 4zM50 77q5 7 10 0q5 7 10 0" fill="#4a3038" fill-opacity="0" stroke="#4a3038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 120 116" role="img" aria-label="Спящий серый котик"><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round"/><path d="M22 52L20 14L46 28Q60 24 74 28L100 14L98 52Q108 66 102 80Q90 102 60 102Q30 102 18 80Q12 66 22 52Z" fill="#d9d3da" stroke="#4a3038" stroke-width="3" stroke-linejoin="round"/><path d="M26 25l2 18 12-10zM94 25l-2 18-12-10z" fill="#f6a9be"/><path d="M36 60q7 7 14 0M70 60q7 7 14 0" fill="none" stroke="#4a3038" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="75" r="7" fill="#f48fac" opacity=".55"/><circle cx="88" cy="75" r="7" fill="#f48fac" opacity=".55"/><path d="M57 70h6l-3 4zM50 77q5 7 10 0q5 7 10 0" fill="#4a3038" fill-opacity="0" stroke="#4a3038" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="92" y="14" font-size="16" font-weight="700" fill="#a85379">z z</text></svg></div>
+</section>
+<section class="card extra" id="photoCard">
+<h3>Наши фото</h3>
+<div id="photos"></div>
+<label class="upload">Добавить фото<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+<small>Фото видны только на этом устройстве и не передаются по ссылке.</small>
+</section>
+</div>
 <section class="card controls">
 <h2>Создай своё сердце</h2>
 <label for="mainText">Главный текст <small>каждая строка отдельно, первая самая крупная</small></label>
@@ -162,6 +181,13 @@ $('share').addEventListener('click',async()=>{
 
 $('pulse').addEventListener('click',()=>{$('preview').classList.toggle('pulse');$('pulse').textContent=$('preview').classList.contains('pulse')?'Ⅱ Остановить':'♡ Пульсация'});
 $('reset').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('preview').classList.remove('pulse');$('pulse').textContent='♡ Пульсация';render()});
+$('photoInput').addEventListener('change',e=>{
+ for(const file of e.target.files){
+  if(!file.type.startsWith('image/')) continue;
+  const img=document.createElement('img');img.alt='Фото';img.src=URL.createObjectURL(file);$('photos').append(img);
+ }
+ e.target.value='';
+});
 render();
 loadSharedHeart();
 addEventListener('hashchange',()=>location.reload());
