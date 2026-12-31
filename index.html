@@ -19,9 +19,9 @@ main{width:min(100% - 24px,460px);margin:0 auto;padding:12px 0 30px}
 #love p:first-child{font-size:clamp(34px,11vw,54px)}
 #love p:last-child:not(:first-child){font-size:13px;font-weight:400}
 .cat{position:absolute;width:20%;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 3px 5px #a84c6830)}
-.holder{position:absolute;left:50%;top:50%;width:58%;transform:translate(-50%,-50%);container-type:inline-size}
+.holder{position:absolute;left:50%;top:50%;width:68%;transform:translate(-50%,-50%);container-type:inline-size}
 .holder svg{display:block;width:100%}
-#catNote{position:absolute;left:24%;width:52%;top:54%;height:22%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;font-size:7cqw;line-height:1.2;overflow:hidden;overflow-wrap:anywhere}
+#catNote{position:absolute;left:21%;width:58%;top:51%;height:28%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:700;font-size:7.5cqw;line-height:1.2;overflow:hidden;overflow-wrap:anywhere}
 .nav{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;white-space:nowrap}
 button{border:0;border-radius:999px;padding:12px 22px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#e85b83;color:#fff;box-shadow:0 7px 15px #e85b8340}
 .toss{position:absolute;inset:0;z-index:3;background:#fcecf2;animation:fade 1.9s both}
@@ -63,7 +63,7 @@ body.view .controls{display:none}
 Ti amo
 В любом языке — одно чувство. ♡</textarea>
 <label for="catText">Текст на сердце у котика</label>
-<input type="text" id="catText" maxlength="30" value="Люблю тебя">
+<input type="text" id="catText" maxlength="100" value="Люблю тебя">
 <div class="row">
 <div><label for="textColor">Цвет текста</label><input id="textColor" type="color" value="#d94f7a"></div>
 <div><label for="bgColor">Цвет фона</label><input id="bgColor" type="color" value="#fff8fa"></div>
@@ -105,14 +105,19 @@ function scatter(){
  const bag=COATS.flatMap(c=>[c,c,c]).slice(1).sort(()=>Math.random()-.5);
  const rnd=n=>(Math.random()*2-1)*n;
  const around=spots.map(([x,y],i)=>catSvg(bag[i],'cat').replace('<svg ',`<svg style="left:${x+rnd(3)}%;top:${y+rnd(1.5)}%;--r:${rnd(22)}deg" `)).join('');
- const paw=x=>`<ellipse cx="${x}" cy="152" rx="15" ry="19" fill="#fffdf9" stroke="${LINE}" stroke-width="3"/>`;
- $('slide2').innerHTML=around+`<div class="holder"><svg viewBox="0 0 200 230" role="img" aria-label="Котик держит сердце"><path d="M48 215Q40 110 100 105Q160 110 152 215Z" fill="#fffdf9" stroke="${LINE}" stroke-width="3"/><g transform="translate(40 4)">${face(COATS[0])}</g><path transform="translate(20 92) scale(1.6 1.5)" d="${HEART}" fill="#e0243f" stroke="#fff" stroke-width="3"/>${paw(34)}${paw(166)}</svg><div id="catNote"></div></div>`;
+ const paw=x=>`<ellipse cx="${x}" cy="160" rx="13" ry="19" fill="#fffdf9" stroke="${LINE}" stroke-width="3"/>`;
+ $('slide2').innerHTML=around+`<div class="holder"><svg viewBox="0 0 200 250" role="img" aria-label="Котик держит сердце"><path d="M48 215Q40 110 100 105Q160 110 152 215Z" fill="#fffdf9" stroke="${LINE}" stroke-width="3"/><g transform="translate(40 4)">${face(COATS[0])}</g><path transform="translate(5 82) scale(1.9 1.85)" d="${HEART}" fill="#e0243f" stroke="#fff" stroke-width="3"/>${paw(17)}${paw(183)}</svg><div id="catNote"></div></div>`;
 }
 
+// уменьшаем шрифт, пока длинный текст не поместится в сердце
+function fitNote(){
+ const note=$('catNote');let size=7.5;note.style.fontSize=size+'cqw';
+ while(size>3.5&&(note.scrollHeight>note.clientHeight||note.scrollWidth>note.clientWidth)) note.style.fontSize=(size-=.25)+'cqw';
+}
 function render(){
  const text=$('mainText').value.trim()||defaults.mainText;
  $('love').replaceChildren(...text.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=document.createElement('p');p.dir='auto';p.textContent=l;return p;}));
- $('catNote').textContent=$('catText').value;
+ $('catNote').textContent=$('catText').value;fitNote();
  document.documentElement.style.setProperty('--text',$('textColor').value);
  document.documentElement.style.setProperty('--card',$('bgColor').value);
 }
@@ -148,7 +153,7 @@ function loadSharedHeart(){
   const binary=atob(base+'='.repeat((4-base.length%4)%4));
   const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));
   KEYS.forEach(k=>{if(data[k]!==undefined) $(k).value=data[k]});
-  render();document.body.classList.add('view');
+  document.body.classList.add('view');render();
  }catch(e){$('status').textContent='Не удалось прочитать настройки этой ссылки.';}
 }
 $('share').addEventListener('click',async()=>{
@@ -162,6 +167,7 @@ $('share').addEventListener('click',async()=>{
 KEYS.forEach(k=>$(k).addEventListener('input',render));
 $('reset').addEventListener('click',()=>{KEYS.forEach(k=>$(k).value=defaults[k]);render();});
 scatter();render();loadSharedHeart();
+addEventListener('resize',fitNote);
 addEventListener('hashchange',()=>location.reload());
 </script>
 </body>
